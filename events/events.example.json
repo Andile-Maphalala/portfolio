@@ -1,0 +1,22 @@
+{
+  "title": "Events & Photos",
+  "subtitle": "Pick an event to open its album. Passwords are shown where an album needs one.",
+  "events": [
+    {
+      "title": "Year-end Holiday 2026",
+      "date": "2026-12-20",
+      "location": "Mozambique",
+      "description": "Beach days, sunsets and everything in between.",
+      "url": "https://photos.yourdomain.com/share/REPLACE_WITH_IMMICH_SLUG",
+      "password": "Sunset-2026",
+      "expiresAt": "2027-01-31"
+    },
+    {
+      "title": "Family Braai",
+      "date": "2026-11-08",
+      "url": "https://photos.yourdomain.com/share/REPLACE_WITH_IMMICH_SLUG",
+      "password": "",
+      "expiresAt": null
+    }
+  ]
+}
