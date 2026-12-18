@@ -22,6 +22,9 @@ FROM nginx:alpine AS production
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
+# Private events page (served only on the events.* hostname, see nginx.conf)
+COPY events /usr/share/events
+
 # Copy the browser build from the portfolio subfolder
 COPY --from=builder /app/dist/portfolio/browser /usr/share/nginx/html
 

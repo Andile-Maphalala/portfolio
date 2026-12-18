@@ -1,0 +1,98 @@
+<section class="relative py-24 px-6 max-w-6xl mx-auto">
+  <div class="text-center mb-14">
+    <span class="text-cyan-400 font-mono text-sm tracking-[0.2em]">/// PHOTOGRAPHY</span>
+    <h2 class="font-display text-4xl sm:text-5xl font-bold mt-2">
+      Through the <span class="text-cyan-400">Lens</span>
+    </h2>
+    <p class="text-on-surface-muted max-w-xl mx-auto mt-3">
+      A few frames from life outside the terminal — places, light and the people around me.
+    </p>
+  </div>
+
+  @if (gallery.albumUrl) {
+    <div class="flex justify-center mb-12">
+      <a [href]="gallery.albumUrl" target="_blank" rel="noopener noreferrer" class="gallery-cta">
+        View full gallery
+        <span class="material-symbols-outlined">open_in_new</span>
+      </a>
+    </div>
+  }
+
+  @if (flatPhotos.length > 0) {
+    @for (section of gallery.sections; track section.title) {
+      @if (section.photos.length > 0) {
+        <div class="photo-section">
+          <div class="section-head">
+            <h3 class="section-title">{{ section.title }}</h3>
+            @if (section.description) {
+              <p class="section-desc">{{ section.description }}</p>
+            }
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+            @for (photo of section.photos; track photo.file) {
+              <figure class="photo-card">
+                <button type="button" class="photo-open" (click)="open(photo)" [attr.aria-label]="'View ' + photo.alt">
+                  <img [src]="photoSrc(photo)" [alt]="photo.alt" loading="lazy" />
+                </button>
+                @if (photo.caption) {
+                  <figcaption>{{ photo.caption }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
+        </div>
+      }
+    }
+  } @else {
+    <div class="photo-empty">
+      New work is on its way — check back soon.
+    </div>
+  }
+</section>
+
+@if (current(); as item) {
+  <div
+    class="lightbox-overlay"
+    (click)="onOverlayClick($event)"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="item.photo.alt"
+  >
+    <span class="lightbox-counter">{{ counter() }}</span>
+
+    <button type="button" class="lightbox-btn lightbox-close" (click)="close()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="lightbox-stage" [class.slide-left]="slideDir() === 'left'" [class.slide-right]="slideDir() === 'right'">
+      <img class="lightbox-img" [src]="photoSrc(item.photo)" [alt]="item.photo.alt" />
+      <div class="lightbox-meta">
+        @if (item.photo.caption) {
+          <span class="lightbox-caption">{{ item.photo.caption }}</span>
+        }
+        <span class="lightbox-section">{{ item.sectionTitle }}</span>
+      </div>
+    </div>
+
+    @if (hasPrev()) {
+      <button type="button" class="lightbox-btn lightbox-prev" (click)="prev()" aria-label="Previous photo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M13 3l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    }
+
+    @if (hasNext()) {
+      <button type="button" class="lightbox-btn lightbox-next" (click)="next()" aria-label="Next photo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M7 3l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    }
+  </div>
+}

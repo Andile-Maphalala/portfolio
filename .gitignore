@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+events/events.json
+events/site/events.json
+*.events.local.json
+
+public/photos/*
+!public/photos/.gitkeep
